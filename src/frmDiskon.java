@@ -58,7 +58,7 @@ public class frmDiskon extends javax.swing.JFrame {
         });
 
         jPanel1.setBackground(new java.awt.Color(21, 97, 109));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Aplikasi Penghitung Harga", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 24), new java.awt.Color(255, 236, 209))); // NOI18N
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Aplikasi Penghitung Diskon", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 24), new java.awt.Color(255, 236, 209))); // NOI18N
         jPanel1.setForeground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setBackground(new java.awt.Color(204, 204, 204));
@@ -88,6 +88,7 @@ public class frmDiskon extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(229, 229, 229));
         jLabel2.setText("Diskon (%) :");
 
+        cmbDiskon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         cmbDiskon.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 cmbDiskonItemStateChanged(evt);
@@ -99,6 +100,7 @@ public class frmDiskon extends javax.swing.JFrame {
         sldDiskon.setForeground(new java.awt.Color(229, 229, 229));
         sldDiskon.setMinorTickSpacing(5);
         sldDiskon.setPaintTicks(true);
+        sldDiskon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         sldDiskon.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
                 sldDiskonStateChanged(evt);
@@ -120,6 +122,7 @@ public class frmDiskon extends javax.swing.JFrame {
         btnHitung.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnHitung.setForeground(new java.awt.Color(21, 97, 109));
         btnHitung.setText("TOTAL");
+        btnHitung.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnHitung.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnHitungActionPerformed(evt);
@@ -144,6 +147,7 @@ public class frmDiskon extends javax.swing.JFrame {
         btnReset.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnReset.setForeground(new java.awt.Color(21, 97, 109));
         btnReset.setText("RESET");
+        btnReset.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnReset.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnResetActionPerformed(evt);
@@ -158,7 +162,6 @@ public class frmDiskon extends javax.swing.JFrame {
 
         lblVoucher.setFont(new java.awt.Font("Segoe UI", 3, 10)); // NOI18N
         lblVoucher.setForeground(new java.awt.Color(229, 229, 229));
-        lblVoucher.setText("-");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -248,7 +251,7 @@ public class frmDiskon extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(27, 27, 27)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(72, Short.MAX_VALUE))
+                .addContainerGap(86, Short.MAX_VALUE))
         );
 
         pack();
@@ -324,8 +327,7 @@ public class frmDiskon extends javax.swing.JFrame {
 
                 // Jika tidak ada kode yang dimasukkan
                 if (kode.isEmpty()) {
-                    lblVoucher.setText("-");
-                    lblVoucher.setForeground(new Color(0xE5, 0xE5, 0xE5));
+                    lblVoucher.setText("");
                 }
 
                 
@@ -387,8 +389,7 @@ public class frmDiskon extends javax.swing.JFrame {
         txtKupon.setText("");
         lblHasil.setText("-");
         lblHemat.setText("-");
-        lblVoucher.setText("-");
-        lblVoucher.setForeground(new Color(0xE5, 0xE5, 0xE5));
+        lblVoucher.setText("");
         txtRiwayat.setText("");
 
 
@@ -409,6 +410,7 @@ public class frmDiskon extends javax.swing.JFrame {
         txtKupon.setText("");
         txtHargaAsli.setText("");
         txtKupon.setText("");
+        lblVoucher.setText("");
 
         // Reset ComboBox ke item pertama (misalnya "Pilih Diskon")
         cmbDiskon.setSelectedIndex(0);
